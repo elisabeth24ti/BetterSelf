@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="button">#2196F3</color>
+    <color name="bg_dark">#121624</color>
+    <color name="btn_blue">#1D70F5</color>
+    <color name="text_gray">#A0A4AB</color>
+    <color name="card_blue">#2884F8</color>
+    <color name="card_cyan">#22C5F4</color>
+    <color name="card_purple">#6C4F98</color>
+    <color name="card_yellow_dark">#786419</color>
+</resources>
