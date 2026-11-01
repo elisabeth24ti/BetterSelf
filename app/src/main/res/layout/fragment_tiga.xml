@@ -11,6 +11,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Title -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -19,48 +20,49 @@
             android:textSize="26sp"
             android:textStyle="bold" />
 
+        <!-- Chip Group (Filter Kategori) -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:scrollbars="none">
 
-            <LinearLayout
+            <com.google.android.material.chip.ChipGroup
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                app:singleSelection="true"
+                app:selectionRequired="true">
 
-                <com.google.android.material.button.MaterialButton
-                    style="@style/Widget.MaterialComponents.Button"
+                <com.google.android.material.chip.Chip
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
-                    android:layout_height="50dp"
-                    android:backgroundTint="@color/card_purple"
-                    android:text="Pomodoro"
-                    android:textAllCaps="false"
-                    app:cornerRadius="12dp"
-                    app:icon="@android:drawable/ic_menu_recent_history" />
+                    android:layout_height="wrap_content"
+                    android:text="Semua"
+                    android:checked="true" />
 
-                <com.google.android.material.button.MaterialButton
-                    style="@style/Widget.MaterialComponents.Button"
+                <com.google.android.material.chip.Chip
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="8dp"
-                    android:backgroundTint="@color/btn_blue"
-                    android:text="Goals"
-                    android:textAllCaps="false"
-                    app:cornerRadius="12dp"
-                    app:icon="@android:drawable/ic_menu_my_calendar" />
-            </LinearLayout>
+                    android:layout_height="wrap_content"
+                    android:text="Pomodoro" />
+
+                <com.google.android.material.chip.Chip
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Goals" />
+            </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
 
-        <!-- banner pomodoro -->
+        <!-- Banner Pomodoro -->
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="120dp"
             android:layout_marginTop="24dp"
             android:scaleType="fitXY"
-            android:src="@drawable/bgpixel" />
+            android:src="@drawable/bgpixel" /> <!-- Sesuaikan nama gambar banner jika berbeda -->
 
+        <!-- Useful Tips -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -70,76 +72,54 @@
             android:textSize="20sp"
             android:textStyle="bold" />
 
-        <HorizontalScrollView
+        <!-- Grid Layout (2 Kolom) -->
+        <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:scrollbars="none">
+            android:columnCount="2"
+            android:rowCount="1">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+            <!-- Card 1 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="140dp"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="8dp"
+                app:cardBackgroundColor="@color/card_yellow_dark"
+                app:cardCornerRadius="16dp"
+                app:strokeWidth="0dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/group" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="A Dopamine Detox Guide" android:textColor="@color/white" android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    app:cardBackgroundColor="@color/card_yellow_dark"
-                    app:cardCornerRadius="16dp"
-                    app:strokeWidth="0dp">
+            <!-- Card 2 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="140dp"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="8dp"
+                app:cardBackgroundColor="@color/card_yellow_dark"
+                app:cardCornerRadius="16dp"
+                app:strokeWidth="0dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/group" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Happy Habits: Improve You..." android:textColor="@color/white" android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </GridLayout>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <ImageView
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:src="@drawable/group" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            android:text="A Dopamine Detox Guide"
-                            android:textColor="@color/white"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_marginStart="16dp"
-                    app:cardBackgroundColor="@color/card_yellow_dark"
-                    app:cardCornerRadius="16dp"
-                    app:strokeWidth="0dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <ImageView
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:src="@drawable/group" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            android:text="Happy Habits: Improve You..."
-                            android:textColor="@color/white"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
-        </HorizontalScrollView>
-
+        <!-- Counseling Section -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -156,6 +136,7 @@
             android:textColor="@color/text_gray"
             android:textSize="12sp" />
 
+        <!-- ListView untuk Custom Adapter UTS -->
         <ListView
             android:id="@+id/lvCustom"
             android:layout_width="match_parent"
@@ -164,5 +145,6 @@
             android:layout_marginBottom="80dp"
             android:divider="@android:color/transparent"
             android:dividerHeight="16dp" />
+
     </LinearLayout>
 </ScrollView>

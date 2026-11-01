@@ -31,7 +31,7 @@ class SplashScreen : AppCompatActivity() {
 
         lifecycleScope.launch {
             delay(2000)
-            val intent = Intent(this@SplashScreen, LoginActivity::class.java)
+            val intent = Intent(this@SplashScreen, TutorialActivity::class.java)
             startActivity(intent)
             finish()
         }
