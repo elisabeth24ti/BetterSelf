@@ -15,7 +15,7 @@ class TutorialActivity : AppCompatActivity() {
 
         binding.btnMulai.setOnClickListener {
             startActivity(Intent(this, LoginActivity::class.java))
-            finish() // Menutup halaman tutorial agar tidak bisa di-back
+            finish()
         }
     }
 }
