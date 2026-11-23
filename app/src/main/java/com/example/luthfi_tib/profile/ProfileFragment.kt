@@ -1,5 +1,6 @@
-package com.example.luthfi_tib.pertemuan6
+package com.example.luthfi_tib.profile
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,21 +8,21 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
-import com.example.luthfi_tib.LoginActivity
-import com.example.luthfi_tib.databinding.FragmentEmpatBinding
+import com.example.luthfi_tib.onboarding.LoginActivity
+import com.example.luthfi_tib.databinding.FragmentProfileBinding
 
-class EmpatFragment : Fragment() {
+class ProfileFragment : Fragment() {
 
-    private var _binding: FragmentEmpatBinding? = null
+    private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentEmpatBinding.inflate(inflater, container, false)
+        _binding = FragmentProfileBinding.inflate(inflater, container, false)
 
-        val sharedPref = requireActivity().getSharedPreferences("user_pref", android.content.Context.MODE_PRIVATE)
+        val sharedPref = requireActivity().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
 
         binding.btnSettings.setOnClickListener {
             AlertDialog.Builder(requireContext())

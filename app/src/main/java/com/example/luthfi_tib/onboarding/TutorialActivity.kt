@@ -1,4 +1,4 @@
-package com.example.luthfi_tib
+package com.example.luthfi_tib.onboarding
 
 import android.content.Intent
 import android.os.Bundle

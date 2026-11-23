@@ -9,10 +9,12 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.luthfi_tib.databinding.ActivityMainBinding
-import com.example.luthfi_tib.pertemuan6.DuaFragment
-import com.example.luthfi_tib.pertemuan6.EmpatFragment
-import com.example.luthfi_tib.pertemuan6.SatuFragment
-import com.example.luthfi_tib.pertemuan6.TigaFragment
+import com.example.luthfi_tib.home.DetailActivity
+import com.example.luthfi_tib.reflection.ReflectionFragment
+import com.example.luthfi_tib.profile.ProfileFragment
+import com.example.luthfi_tib.home.HomeFragment
+import com.example.luthfi_tib.discover.DiscoverFragment
+import com.example.luthfi_tib.onboarding.LoginActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -33,24 +35,24 @@ class MainActivity : AppCompatActivity() {
 
         val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
 
-        replaceFragment(SatuFragment())
+        replaceFragment(HomeFragment())
 
         binding.bottomNavigationView.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_beranda -> {
-                    replaceFragment(SatuFragment())
+                    replaceFragment(HomeFragment())
                     true
                 }
                 R.id.nav_riwayat -> {
-                    replaceFragment(DuaFragment())
+                    replaceFragment(ReflectionFragment())
                     true
                 }
                 R.id.nav_discover -> {
-                    replaceFragment(TigaFragment())
+                    replaceFragment(DiscoverFragment())
                     true
                 }
                 R.id.nav_akun -> {
-                    replaceFragment(EmpatFragment())
+                    replaceFragment(ProfileFragment())
                     true
                 }
                 else -> false

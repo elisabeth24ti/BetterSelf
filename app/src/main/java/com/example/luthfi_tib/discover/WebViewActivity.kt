@@ -1,4 +1,4 @@
-package com.example.luthfi_tib.pertemuan_5
+package com.example.luthfi_tib.discover
 
 import android.os.Bundle
 import android.webkit.WebViewClient

@@ -1,4 +1,4 @@
-package com.example.luthfi_tib
+package com.example.luthfi_tib.onboarding
 
 import android.content.Intent
 import android.os.Bundle
@@ -7,6 +7,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.luthfi_tib.MainActivity
+import com.example.luthfi_tib.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Luthfi_tib">
         <activity
-            android:name=".SplashScreen"
+            android:name=".onboarding.SplashScreen"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -24,23 +24,15 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".LoginActivity"
+            android:name=".onboarding.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".DetailActivity"
+            android:name=".home.DetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".pertemuan_5.LimaActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".pertemuan_5.WebViewActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".pertemuan6.SixthActivity"
+            android:name=".discover.WebViewActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -48,11 +40,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".TutorialActivity"
+            android:name=".onboarding.TutorialActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".AddReflectionActivity"
+            android:name=".reflection.AddReflectionActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

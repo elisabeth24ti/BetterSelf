@@ -1,4 +1,4 @@
-package com.example.luthfi_tib.pertemuan6
+package com.example.luthfi_tib.discover
 
 import android.content.Intent
 import android.os.Bundle
@@ -6,19 +6,20 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.example.luthfi_tib.DetailActivity
-import com.example.luthfi_tib.databinding.FragmentTigaBinding
+import com.example.luthfi_tib.home.DetailActivity
+import com.example.luthfi_tib.data.model.Counseling
+import com.example.luthfi_tib.databinding.FragmentDiscoverBinding
 
-class TigaFragment : Fragment() {
+class DiscoverFragment : Fragment() {
 
-    private var _binding: FragmentTigaBinding? = null
+    private var _binding: FragmentDiscoverBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentTigaBinding.inflate(inflater, container, false)
+        _binding = FragmentDiscoverBinding.inflate(inflater, container, false)
 
         val counselingList = listOf(
             Counseling("Dr. Budi Santoso", "Daily - 12:45", "#22C5F4"),

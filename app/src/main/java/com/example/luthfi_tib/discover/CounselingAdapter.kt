@@ -1,4 +1,4 @@
-package com.example.luthfi_tib.pertemuan6
+package com.example.luthfi_tib.discover
 
 import android.content.Context
 import android.graphics.Color
@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import com.example.luthfi_tib.R
+import com.example.luthfi_tib.data.model.Counseling
 import com.google.android.material.card.MaterialCardView
 
 class CounselingAdapter(context: Context, private val dataSource: List<Counseling>) :

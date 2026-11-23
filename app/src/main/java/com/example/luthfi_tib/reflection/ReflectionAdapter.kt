@@ -1,4 +1,4 @@
-package com.example.luthfi_tib.pertemuan6
+package com.example.luthfi_tib.reflection
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -6,23 +6,25 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.luthfi_tib.R
 import com.example.luthfi_tib.data.entity.ReflectionEntity
-import com.example.luthfi_tib.databinding.ItemRiwayatBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.example.luthfi_tib.databinding.ItemReflectionBinding
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class RiwayatAdapter(
+class ReflectionAdapter(
     private var listData: List<ReflectionEntity>,
     private val onDelete: (ReflectionEntity) -> Unit
-) : RecyclerView.Adapter<RiwayatAdapter.RiwayatViewHolder>() {
+) : RecyclerView.Adapter<ReflectionAdapter.RiwayatViewHolder>() {
 
-    inner class RiwayatViewHolder(val binding: ItemRiwayatBinding) :
+    inner class RiwayatViewHolder(val binding: ItemReflectionBinding) :
         RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RiwayatViewHolder {
-        val binding = ItemRiwayatBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+        val binding = ItemReflectionBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
         )
         return RiwayatViewHolder(binding)
     }

@@ -1,4 +1,4 @@
-package com.example.luthfi_tib.pertemuan6
+package com.example.luthfi_tib.data.model
 
 data class Counseling(
     val name: String,

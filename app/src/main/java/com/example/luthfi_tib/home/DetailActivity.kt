@@ -1,4 +1,4 @@
-package com.example.luthfi_tib
+package com.example.luthfi_tib.home
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
