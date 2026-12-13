@@ -2,6 +2,7 @@ package com.example.luthfi_tib.onboarding
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -20,9 +21,20 @@ class LoginActivity : AppCompatActivity() {
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        val root = findViewById<View>(R.id.main)
+        val padKiri = root.paddingLeft
+        val padAtas = root.paddingTop
+        val padKanan = root.paddingRight
+        val padBawah = root.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(
+                padKiri + systemBars.left,
+                padAtas + systemBars.top,
+                padKanan + systemBars.right,
+                padBawah + systemBars.bottom
+            )
             insets
         }
 
@@ -48,6 +60,11 @@ class LoginActivity : AppCompatActivity() {
                     .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
                     .show()
             }
+        }
+        binding.btnBack.setOnClickListener {
+            val intent = Intent(this, TutorialActivity::class.java)
+            startActivity(intent)
+            finish()
         }
     }
 }

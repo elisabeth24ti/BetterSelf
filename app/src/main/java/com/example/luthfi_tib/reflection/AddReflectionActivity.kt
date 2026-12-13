@@ -1,9 +1,14 @@
 package com.example.luthfi_tib.reflection
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.luthfi_tib.R
 import com.example.luthfi_tib.data.AppDatabase
 import com.example.luthfi_tib.data.entity.ReflectionEntity
 import com.example.luthfi_tib.databinding.ActivityAddReflectionBinding
@@ -17,10 +22,34 @@ class AddReflectionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         binding = ActivityAddReflectionBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // PERBAIKAN 1: atur jarak atas/bawah/kiri/kanan
+        val root = findViewById<View>(R.id.main)
+        val padKiri = root.paddingLeft
+        val padAtas = root.paddingTop
+        val padKanan = root.paddingRight
+        val padBawah = root.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(
+                padKiri + bars.left,
+                padAtas + bars.top,
+                padKanan + bars.right,
+                padBawah + bars.bottom
+            )
+            insets
+        }
+
         db = AppDatabase.getInstance(this)
+
+        // PERBAIKAN 2: fungsi tombol back
+        binding.btnBack.setOnClickListener {
+            finish()
+        }
 
         binding.btnSaveReflection.setOnClickListener {
             val title = binding.etTitle.text.toString().trim()

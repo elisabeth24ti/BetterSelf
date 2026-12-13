@@ -15,6 +15,7 @@ import com.example.luthfi_tib.profile.ProfileFragment
 import com.example.luthfi_tib.home.HomeFragment
 import com.example.luthfi_tib.discover.DiscoverFragment
 import com.example.luthfi_tib.onboarding.LoginActivity
+import com.example.luthfi_tib.reflection.AddReflectionActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -60,8 +61,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        binding.fabAdd.setOnClickListener {
-            val intent = Intent(this, DetailActivity::class.java)
+        binding.AddReflection.setOnClickListener {
+            val intent = Intent(this, AddReflectionActivity::class.java)
             startActivity(intent)
         }
     }

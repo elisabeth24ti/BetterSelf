@@ -347,177 +347,98 @@
             </LinearLayout>
         </HorizontalScrollView>
 
-        <!-- Bagian Today -->
+        <!-- Bagian Konsultasi -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Today"
+            android:text="Konsultasi"
             android:textColor="@android:color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardAddReflection"
+            android:id="@+id/cardHalodoc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:layout_marginBottom="16dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="#2563EB"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="0dp">
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
-            <LinearLayout
+            <ImageView
+                android:id="@+id/ivHalodoc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="18dp">
-
-                <ImageView
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:contentDescription="Add Reflection"
-                    android:src="@drawable/ic_reflection_journal" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Add Reflection"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Daily - Anytime"
-                        android:textColor="#DBEAFE"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
+                android:adjustViewBounds="true"
+                android:contentDescription="Halodoc"
+                app:srcCompat="@drawable/card_halodoc" />
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Bagian Goals -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Goals"
-            android:textColor="@android:color/white"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <!-- Goal 1: Read a book -->
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardGoalBook"
+            android:id="@+id/cardBuatSesi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:layout_marginBottom="16dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="#22D3EE"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="0dp">
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
-            <LinearLayout
+            <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="18dp">
-
-                <ImageView
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:contentDescription="Read a book"
-                    android:src="@drawable/ic_goal_book" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Read a book"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Daily - 12:45"
-                        android:textColor="#E0F2FE"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
+                android:adjustViewBounds="true"
+                android:contentDescription="Buat Sesi"
+                app:srcCompat="@drawable/card_sesi" />
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Goal 2: Go out with friends -->
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardGoalFriends"
+            android:id="@+id/cardKonselingTerdekat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="16dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="#22D3EE"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="0dp">
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
-            <LinearLayout
+            <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="18dp">
+                android:adjustViewBounds="true"
+                android:contentDescription="Konseling"
+                app:srcCompat="@drawable/card_konseling" />
+        </com.google.android.material.card.MaterialCardView>
 
-                <ImageView
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:contentDescription="Go out with friends"
-                    android:src="@drawable/ic_goal_friends" />
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardRiwayatJurnal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="100dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Go out with friends"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Daily - 15:45"
-                        android:textColor="#E0F2FE"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:contentDescription="Buat Sesi"
+                app:srcCompat="@drawable/card_riwayat" />
         </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
