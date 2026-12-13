@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Wajah Mint Segar -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M24,4 C12.95,4 4,12.95 4,24 C4,35.05 12.95,44 24,44 C35.05,44 44,35.05 44,24 C44,12.95 35.05,4 24,4 Z" />
+    <!-- Mata Ramah -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M17,16.7 A2.3,2.3 0 1,0 17,21.3 A2.3,2.3 0 1,0 17,16.7 Z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M31,16.7 A2.3,2.3 0 1,0 31,21.3 A2.3,2.3 0 1,0 31,16.7 Z" />
+    <!-- Pipi Merona -->
+    <path
+        android:fillColor="#6EE7B7"
+        android:pathData="M12.5,22.2 A2.5,1.8 0 1,0 12.5,25.8 A2.5,1.8 0 1,0 12.5,22.2 Z" />
+    <path
+        android:fillColor="#6EE7B7"
+        android:pathData="M35.5,22.2 A2.5,1.8 0 1,0 35.5,25.8 A2.5,1.8 0 1,0 35.5,22.2 Z" />
+    <!-- Senyum Manis -->
+    <path
+        android:pathData="M16,26.5 C18.5,32 29.5,32 32,26.5"
+        android:strokeColor="#0F172A"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+</vector>

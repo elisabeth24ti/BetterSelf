@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Wajah Abu-Biru Sendu -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M24,4 C12.95,4 4,12.95 4,24 C4,35.05 12.95,44 24,44 C35.05,44 44,35.05 44,24 C44,12.95 35.05,4 24,4 Z" />
+    <!-- Alis Sedih -->
+    <path
+        android:pathData="M14,16.5 L19.5,14.5"
+        android:strokeColor="#0F172A"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <path
+        android:pathData="M34,16.5 L28.5,14.5"
+        android:strokeColor="#0F172A"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <!-- Mata -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M17,18.8 A2.1,2.1 0 1,0 17,23 A2.1,2.1 0 1,0 17,18.8 Z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M31,18.8 A2.1,2.1 0 1,0 31,23 A2.1,2.1 0 1,0 31,18.8 Z" />
+    <!-- Mulut Cemberut -->
+    <path
+        android:pathData="M16.5,32 C19.5,27 28.5,27 31.5,32"
+        android:strokeColor="#0F172A"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <!-- Tetes Air Mata -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M33.5,24.5 C33.5,24.5 36.2,28 36.2,29.8 C36.2,31.3 35,32.5 33.5,32.5 C32,32.5 30.8,31.3 30.8,29.8 C30.8,28 33.5,24.5 33.5,24.5 Z" />
+</vector>

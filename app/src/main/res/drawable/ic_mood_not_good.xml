@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Wajah Ungu Lembut -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M24,4 C12.95,4 4,12.95 4,24 C4,35.05 12.95,44 24,44 C35.05,44 44,35.05 44,24 C44,12.95 35.05,4 24,4 Z" />
+    <!-- Alis Murung -->
+    <path
+        android:pathData="M14,15.5 L19.5,14"
+        android:strokeColor="#1E1B4B"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <path
+        android:pathData="M34,15.5 L28.5,14"
+        android:strokeColor="#1E1B4B"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <!-- Mata -->
+    <path
+        android:fillColor="#1E1B4B"
+        android:pathData="M17,18.3 A2.1,2.1 0 1,0 17,22.5 A2.1,2.1 0 1,0 17,18.3 Z" />
+    <path
+        android:fillColor="#1E1B4B"
+        android:pathData="M31,18.3 A2.1,2.1 0 1,0 31,22.5 A2.1,2.1 0 1,0 31,18.3 Z" />
+    <!-- Mulut Melengkung Turun -->
+    <path
+        android:pathData="M17,30.5 C20,27.5 28,27.5 31,30.5"
+        android:strokeColor="#1E1B4B"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+</vector>

@@ -2,27 +2,27 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_beranda"
-        android:icon="@android:drawable/ic_menu_view"
+        android:icon="@drawable/ic_nav_home"
         android:title="Beranda" />
 
     <item
         android:id="@+id/nav_riwayat"
-        android:icon="@android:drawable/ic_menu_agenda"
+        android:icon="@drawable/ic_nav_history"
         android:title="Riwayat" />
 
     <!-- Item kosong di tengah agar tombol Plus (+) tidak menutupi teks -->
     <item
         android:id="@+id/nav_placeholder"
-        android:title=""
-        android:enabled="false" />
+        android:enabled="false"
+        android:title="" />
 
     <item
         android:id="@+id/nav_discover"
-        android:icon="@android:drawable/ic_menu_compass"
+        android:icon="@drawable/ic_nav_discover"
         android:title="Discover" />
 
     <item
         android:id="@+id/nav_akun"
-        android:icon="@android:drawable/ic_menu_myplaces"
+        android:icon="@drawable/ic_nav_profile"
         android:title="Akun" />
 </menu>

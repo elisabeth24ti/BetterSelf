@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <!-- Sampul Buku Jurnal -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10,6 L28,6 C30.2,6 32,7.8 32,10 L32,30 C32,32.2 30.2,34 28,34 L10,34 C8.9,34 8,33.1 8,32 L8,8 C8,6.9 8.9,6 10,6 Z" />
+    <!-- Punggung Buku -->
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M8,8 C8,6.9 8.9,6 10,6 L13,6 L13,34 L10,34 C8.9,34 8,33.1 8,32 Z" />
+    <!-- Garis Catatan -->
+    <path
+        android:pathData="M17,14 L27,14"
+        android:strokeColor="#2563EB"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <path
+        android:pathData="M17,19 L27,19"
+        android:strokeColor="#2563EB"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <path
+        android:pathData="M17,24 L23,24"
+        android:strokeColor="#2563EB"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <!-- Kilau Refleksi -->
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M28,23 L29.1,26.1 L32.2,27.2 L29.1,28.3 L28,31.4 L26.9,28.3 L23.8,27.2 L26.9,26.1 Z" />
+</vector>
