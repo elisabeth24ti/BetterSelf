@@ -4,6 +4,8 @@ import com.example.betterself.data.model.Booking
 import com.example.betterself.data.model.BookingDetail
 import com.example.betterself.data.model.BookingRequest
 import com.example.betterself.data.model.Kota
+import com.example.betterself.data.model.Pengguna
+import com.example.betterself.data.model.PenggunaRequest
 import com.example.betterself.data.model.Psikolog
 import com.example.betterself.data.model.SlotJadwal
 import com.example.betterself.data.model.TempatLayanan
@@ -16,9 +18,29 @@ import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Query
 
-// Endpoint Supabase (PostgREST) untuk fitur Discover & Booking.
+// Endpoint Supabase (PostgREST) untuk Login/Daftar, Discover & Booking.
 // Filter memakai format PostgREST, contoh: kota_id = "eq.1"
 interface BetterSelfApiService {
+
+    // ==================== PENGGUNA (Login & Daftar) ====================
+    // Login: cari baris dengan username DAN password yang cocok.
+    // Hasil kosong = username/password salah. Kolom password tidak ikut diambil.
+    @Headers("Accept-Profile: betterself")
+    @GET("pengguna")
+    suspend fun login(
+        @Header("apikey") apiKey: String,
+        @Query("username") usernameFilter: String,     // "eq.<username>"
+        @Query("password") passwordFilter: String,     // "eq.<password>"
+        @Query("select") columns: String = "id,username,nama"
+    ): List<Pengguna>
+
+    // Daftar: 201 = berhasil, 409 = username sudah dipakai (kolom unique)
+    @Headers("Content-Profile: betterself", "Prefer: return=minimal")
+    @POST("pengguna")
+    suspend fun daftar(
+        @Header("apikey") apiKey: String,
+        @Body body: PenggunaRequest
+    ): Response<Unit>
 
     // ==================== KOTA ====================
     @Headers("Accept-Profile: betterself")

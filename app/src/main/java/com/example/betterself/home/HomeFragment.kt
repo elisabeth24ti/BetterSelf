@@ -20,13 +20,12 @@ class HomeFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_home, container, false)
 
-        // Sapaan dengan username dari SharedPreferences (latihan P6/P7)
-        val username = requireContext()
-            .getSharedPreferences("user_pref", Context.MODE_PRIVATE)
-            .getString("username", "") ?: ""
-        if (username.isNotBlank()) {
+        // Sapaan dengan nama dari SharedPreferences (disimpan saat login, P6)
+        val pref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+        val nama = pref.getString("nama", null) ?: pref.getString("username", "") ?: ""
+        if (nama.isNotBlank()) {
             view.findViewById<TextView>(R.id.tvSapaan).text =
-                "Halo, $username!\nBagaimana mood-mu hari ini?"
+                "Halo, $nama!\nBagaimana mood-mu hari ini?"
         }
 
         // Ketuk emoji mood -> langsung buka form jurnal dengan mood terpilih

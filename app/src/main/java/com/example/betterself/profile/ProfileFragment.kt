@@ -42,9 +42,9 @@ class ProfileFragment : Fragment() {
         val sharedPref = requireActivity().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
 
         // ===== Tab Description =====
-        // Nama diambil dari username login (belum ada tabel profil)
+        // Nama & username disimpan di SharedPreferences saat login (data dari tabel pengguna)
         val username = sharedPref.getString("username", "-") ?: "-"
-        val nama = username.replaceFirstChar { it.uppercase() }
+        val nama = sharedPref.getString("nama", null) ?: username
         binding.tvName.text = nama
         binding.tvDescNama.text = nama
         binding.tvDescUsername.text = username

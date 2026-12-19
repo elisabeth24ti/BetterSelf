@@ -33,6 +33,10 @@
             android:name=".onboarding.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".onboarding.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Host navigasi -->
         <activity
