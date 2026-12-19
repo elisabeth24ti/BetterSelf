@@ -19,6 +19,7 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import com.example.betterself.util.usernameLogin
 
 class ProfileFragment : Fragment() {
 
@@ -100,7 +101,7 @@ class ProfileFragment : Fragment() {
 
     private fun muatJurnal() {
         viewLifecycleOwner.lifecycleScope.launch {
-            semuaJurnal = AppDatabase.getInstance(requireContext()).jurnalDao().getAll()
+            semuaJurnal = AppDatabase.getInstance(requireContext()).jurnalDao().getByUsername(requireContext().usernameLogin())
             if (_binding == null) return@launch
             binding.tvDescJumlahJurnal.text = "${semuaJurnal.size} jurnal"
             renderStats()

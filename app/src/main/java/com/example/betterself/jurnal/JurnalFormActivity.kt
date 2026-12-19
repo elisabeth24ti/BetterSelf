@@ -12,6 +12,7 @@ import com.example.betterself.databinding.ActivityJurnalFormBinding
 import com.example.betterself.util.terapkanInsetSistem
 import com.google.android.material.chip.Chip
 import kotlinx.coroutines.launch
+import com.example.betterself.util.usernameLogin
 
 // Satu form untuk TAMBAH dan EDIT jurnal (pola hasExtra("id") seperti form di modul P13)
 class JurnalFormActivity : AppCompatActivity() {
@@ -83,12 +84,20 @@ class JurnalFormActivity : AppCompatActivity() {
                             mood = mood,
                             title = title,
                             content = content,
-                            createdAt = createdAtLama
+                            createdAt = createdAtLama,
+                            username = usernameLogin()
                         )
                     )
                     Toast.makeText(this@JurnalFormActivity, "Perubahan tersimpan!", Toast.LENGTH_SHORT).show()
                 } else {
-                    db.jurnalDao().insert(JurnalEntity(mood = mood, title = title, content = content))
+                    db.jurnalDao().insert(
+                        JurnalEntity(
+                            mood = mood,
+                            title = title,
+                            content = content,
+                            username = usernameLogin()
+                        )
+                    )
                     Toast.makeText(this@JurnalFormActivity, "Refleksi tersimpan!", Toast.LENGTH_SHORT).show()
                 }
                 finish()

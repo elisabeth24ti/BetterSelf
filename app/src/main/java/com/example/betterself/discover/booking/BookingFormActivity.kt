@@ -66,21 +66,15 @@ class BookingFormActivity : AppCompatActivity() {
         return nama.isNotBlank() && hpValid
     }
 
-    // Langkah pembayaran (simulasi): booking baru disimpan SETELAH metode dipilih,
+    // Pembayaran: booking baru disimpan setelah pengguna menekan Bayar,
     // jadi slot tidak terkunci jika pengguna batal di tengah jalan
     private fun pilihMetodePembayaran() {
-        val pilihan = arrayOf("Bayar di tempat saat sesi", "Bayar sekarang (simulasi)")
-        var dipilih = 0
         MaterialAlertDialogBuilder(this)
             .setTitle("Pembayaran ${Format.rupiah(biaya)}")
-            .setSingleChoiceItems(pilihan, dipilih) { _, which -> dipilih = which }
+            .setMessage("Bayar sekarang untuk mengamankan slot konsultasi.")
             .setNegativeButton("Batal", null)
-            .setPositiveButton("Konfirmasi") { _, _ ->
-                if (dipilih == 0) {
-                    kirimBooking(BookingStatus.BAYAR_DI_TEMPAT, BookingStatus.TERKONFIRMASI)
-                } else {
-                    kirimBooking(BookingStatus.BAYAR_SEKARANG, BookingStatus.LUNAS)
-                }
+            .setPositiveButton("Bayar") { _, _ ->
+                kirimBooking(BookingStatus.BAYAR_SEKARANG, BookingStatus.LUNAS)
             }
             .show()
     }

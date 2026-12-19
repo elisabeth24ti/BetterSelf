@@ -9,9 +9,14 @@ import com.example.betterself.data.entity.JurnalEntity
 
 @Dao
 interface JurnalDao {
-    // Nama tabel tetap "reflections" agar tidak perlu migrasi Room
-    @Query("SELECT * FROM reflections ORDER BY createdAt DESC")
-    suspend fun getAll(): List<JurnalEntity>
+    // Nama tabel tetap "reflections" (nama lama) agar tidak perlu ganti nama tabel
+    // Hanya jurnal milik akun yang sedang login
+    @Query("SELECT * FROM reflections WHERE username = :username ORDER BY createdAt DESC")
+    suspend fun getByUsername(username: String): List<JurnalEntity>
+
+    // Jurnal lama (sebelum versi 2) belum punya pemilik -> diberikan ke akun yang login
+    @Query("UPDATE reflections SET username = :username WHERE username = ''")
+    suspend fun klaimJurnalTanpaPemilik(username: String)
 
     @Insert
     suspend fun insert(jurnal: JurnalEntity)

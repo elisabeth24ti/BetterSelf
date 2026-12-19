@@ -4,12 +4,14 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.betterself.data.dao.JurnalDao
 import com.example.betterself.data.entity.JurnalEntity
 
 @Database(
     entities = [JurnalEntity::class],
-    version = 1,
+    version = 2,   // v2: kolom username di tabel reflections
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -19,13 +21,22 @@ abstract class AppDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
+        // Migrasi 1 -> 2 (materi P12): tambah kolom username tanpa menghapus jurnal lama
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE reflections ADD COLUMN username TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase =
             INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "betterself_database"
-                ).build().also { INSTANCE = it }
+                )
+                    .addMigrations(MIGRATION_1_2)
+                    .build().also { INSTANCE = it }
             }
     }
 }

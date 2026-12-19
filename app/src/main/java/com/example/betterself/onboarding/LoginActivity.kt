@@ -14,6 +14,7 @@ import com.example.betterself.R
 import com.example.betterself.data.api.RetrofitClient
 import com.example.betterself.databinding.ActivityLoginBinding
 import kotlinx.coroutines.launch
+import com.example.betterself.data.AppDatabase
 
 // Login: cek username & password ke tabel betterself.pengguna di Supabase (Retrofit, P13),
 // lalu simpan status login di SharedPreferences (P6)
@@ -83,6 +84,9 @@ class LoginActivity : AppCompatActivity() {
                         .putString("username", pengguna.username)
                         .putString("nama", pengguna.nama)
                         .apply()
+                    // Jurnal lama yang belum punya pemilik (dari sebelum update) jadi milik akun ini
+                    AppDatabase.getInstance(this@LoginActivity).jurnalDao()
+                        .klaimJurnalTanpaPemilik(pengguna.username)
                     startActivity(Intent(this@LoginActivity, MainActivity::class.java))
                     finish()
                     return@launch

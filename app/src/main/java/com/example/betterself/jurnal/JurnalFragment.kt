@@ -13,6 +13,7 @@ import com.example.betterself.data.entity.JurnalEntity
 import com.google.android.material.tabs.TabLayout
 import com.example.betterself.databinding.FragmentJurnalBinding
 import kotlinx.coroutines.launch
+import com.example.betterself.util.usernameLogin
 
 class JurnalFragment : Fragment() {
 
@@ -58,7 +59,7 @@ class JurnalFragment : Fragment() {
 
     private fun muatJurnal() {
         viewLifecycleOwner.lifecycleScope.launch {
-            semuaJurnal = db.jurnalDao().getAll()
+            semuaJurnal = db.jurnalDao().getByUsername(requireContext().usernameLogin())
             filterByTab(binding.tabLayoutJurnal.selectedTabPosition)
         }
     }
@@ -95,4 +96,4 @@ class JurnalFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
-}
+}
