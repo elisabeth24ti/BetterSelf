@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Halaman onboarding: Temukan Psikolog -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="32dp">
+
+    <ImageView
+        android:id="@+id/imgOnboarding"
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:contentDescription="Temukan Psikolog"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/ic_nav_discover" />
+
+    <TextView
+        android:id="@+id/tvJudulOnboarding"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:fontFamily="@font/inder"
+        android:gravity="center"
+        android:text="Temukan Psikolog"
+        android:textColor="@color/white"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvDeskripsiOnboarding"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:lineSpacingExtra="2dp"
+        android:text="Cari klinik atau psikolog di kotamu, pilih jadwal yang kosong, lalu booking sesi konseling."
+        android:textColor="@color/text_gray"
+        android:textSize="14sp" />
+</LinearLayout>

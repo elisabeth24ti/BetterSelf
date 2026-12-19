@@ -20,6 +20,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_arrow_back"
+                android:visibility="gone"
                 app:tint="@color/white"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -62,7 +63,7 @@
                     android:id="@+id/tvName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Andi Pratama"
+                    android:text="-"
                     android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -71,7 +72,7 @@
                     android:id="@+id/tvAge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="16 tahun"
+                    android:text="Pengguna BetterSelf"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -166,30 +167,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="PASSWORD"
+                android:text="JUMLAH JURNAL"
                 android:textColor="@color/text_gray"
                 android:textSize="11sp" />
 
             <TextView
-                android:id="@+id/tvDescPassword"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="••••••••"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="UMUR"
-                android:textColor="@color/text_gray"
-                android:textSize="11sp" />
-
-            <TextView
-                android:id="@+id/tvDescUmur"
+                android:id="@+id/tvDescJumlahJurnal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"

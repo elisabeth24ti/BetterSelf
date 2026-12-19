@@ -14,6 +14,7 @@ import java.util.Locale
 
 class JurnalAdapter(
     private var listData: List<JurnalEntity>,
+    private val onClick: (JurnalEntity) -> Unit,
     private val onDelete: (JurnalEntity) -> Unit
 ) : RecyclerView.Adapter<JurnalAdapter.JurnalViewHolder>() {
 
@@ -48,6 +49,9 @@ class JurnalAdapter(
             viewIndikator.setBackgroundColor(
                 ContextCompat.getColor(holder.itemView.context, colorRes)
             )
+
+            // Klik kartu -> buka form dalam mode edit
+            root.setOnClickListener { onClick(item) }
 
             btnDelete.setOnClickListener {
                 MaterialAlertDialogBuilder(holder.itemView.context)

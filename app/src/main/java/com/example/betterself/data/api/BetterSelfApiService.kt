@@ -1,10 +1,14 @@
 package com.example.betterself.data.api
 
-import com.example.betterself.data.model.CounselingBooking
-import com.example.betterself.data.model.CounselorItem
+import com.example.betterself.data.model.Booking
+import com.example.betterself.data.model.BookingDetail
+import com.example.betterself.data.model.BookingRequest
+import com.example.betterself.data.model.Kota
+import com.example.betterself.data.model.Psikolog
+import com.example.betterself.data.model.SlotJadwal
+import com.example.betterself.data.model.TempatLayanan
 import retrofit2.Response
 import retrofit2.http.Body
-import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Headers
@@ -12,45 +16,84 @@ import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Query
 
+// Endpoint Supabase (PostgREST) untuk fitur Discover & Booking.
+// Filter memakai format PostgREST, contoh: kota_id = "eq.1"
 interface BetterSelfApiService {
 
-    // ==================== TABEL 1: COUNSELORS ====================
+    // ==================== KOTA ====================
     @Headers("Accept-Profile: betterself")
-    @GET("counselors")
-    suspend fun getCounselors(
+    @GET("kota")
+    suspend fun getKota(
         @Header("apikey") apiKey: String,
         @Query("select") columns: String = "*",
-        @Query("order") order: String = "id.asc"
-    ): List<CounselorItem>
+        @Query("order") order: String = "nama.asc"
+    ): List<Kota>
 
-    // ==================== TABEL 2: COUNSELING_BOOKINGS ====================
+    // ==================== TEMPAT LAYANAN ====================
     @Headers("Accept-Profile: betterself")
-    @GET("counseling_bookings")
-    suspend fun getBookings(
+    @GET("tempat_layanan")
+    suspend fun getTempatLayanan(
         @Header("apikey") apiKey: String,
+        @Query("kota_id") kotaFilter: String,          // "eq.<id kota>"
         @Query("select") columns: String = "*",
-        @Query("order") order: String = "id.desc"
-    ): List<CounselingBooking>
+        @Query("order") order: String = "nama.asc"
+    ): List<TempatLayanan>
 
-    @Headers("Content-Profile: betterself")
-    @POST("counseling_bookings")
+    // ==================== PSIKOLOG ====================
+    @Headers("Accept-Profile: betterself")
+    @GET("psikolog")
+    suspend fun getPsikolog(
+        @Header("apikey") apiKey: String,
+        @Query("tempat_id") tempatFilter: String,      // "eq.<id tempat>"
+        @Query("select") columns: String = "*",
+        @Query("order") order: String = "nama.asc"
+    ): List<Psikolog>
+
+    // ==================== SLOT JADWAL (view v_slot_status) ====================
+    @Headers("Accept-Profile: betterself")
+    @GET("v_slot_status")
+    suspend fun getSlotJadwal(
+        @Header("apikey") apiKey: String,
+        @Query("psikolog_id") psikologFilter: String,  // "eq.<id psikolog>"
+        @Query("tanggal") tanggalFilter: String,       // "eq.2026-12-21"
+        @Query("select") columns: String = "*",
+        @Query("order") order: String = "jam_mulai.asc"
+    ): List<SlotJadwal>
+
+    // ==================== BOOKING ====================
+    // Prefer: return=representation -> Supabase mengembalikan baris baru (beserta id)
+    // Jika slot sudah dipesan orang lain, Supabase membalas 409 (unique index booking_slot_aktif)
+    @Headers("Content-Profile: betterself", "Prefer: return=representation")
+    @POST("booking")
     suspend fun createBooking(
         @Header("apikey") apiKey: String,
-        @Body body: Map<String, String>
-    ): Response<Unit>
+        @Body body: BookingRequest
+    ): Response<List<Booking>>
 
+    // Dipakai untuk bayar (status -> Lunas) dan batal (status -> Dibatalkan)
     @Headers("Content-Profile: betterself")
-    @PATCH("counseling_bookings")
+    @PATCH("booking")
     suspend fun updateBooking(
         @Header("apikey") apiKey: String,
-        @Query("id") idFilter: String,
+        @Query("id") idFilter: String,                 // "eq.<id booking>"
         @Body body: Map<String, String>
     ): Response<Unit>
 
-    @Headers("Content-Profile: betterself")
-    @DELETE("counseling_bookings")
-    suspend fun deleteBooking(
+    // ==================== RIWAYAT & DETAIL (view v_booking_detail) ====================
+    @Headers("Accept-Profile: betterself")
+    @GET("v_booking_detail")
+    suspend fun getRiwayatBooking(
         @Header("apikey") apiKey: String,
-        @Query("id") idFilter: String
-    ): Response<Unit>
+        @Query("username") usernameFilter: String,     // "eq.<username>"
+        @Query("select") columns: String = "*",
+        @Query("order") order: String = "tanggal.desc,jam_mulai.desc"
+    ): List<BookingDetail>
+
+    @Headers("Accept-Profile: betterself")
+    @GET("v_booking_detail")
+    suspend fun getBookingDetail(
+        @Header("apikey") apiKey: String,
+        @Query("id") idFilter: String,                 // "eq.<id booking>"
+        @Query("select") columns: String = "*"
+    ): List<BookingDetail>
 }

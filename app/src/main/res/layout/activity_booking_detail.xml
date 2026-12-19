@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Detail & status booking: bayar (simulasi), batalkan, hubungi via WhatsApp -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/BetterSelf.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="Detail Booking" />
+
+    <ProgressBar
+        android:id="@+id/progressDetail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24dp"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:id="@+id/scrollDetail"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="24dp">
+
+            <!-- Kode & status -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/BetterSelf.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kode Booking"
+                        android:textColor="@color/text_gray"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvDetailKode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="BS-00001"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDetailStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_badge"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp"
+                        android:text="Terkonfirmasi"
+                        android:textColor="@color/white"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvDetailInfoStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="Keterangan status"
+                        android:textColor="@color/text_gray"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Rincian sesi -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/BetterSelf.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingBottom="16dp">
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="Psikolog" />
+
+                    <TextView
+                        android:id="@+id/tvDetailPsikolog"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="Spesialisasi" />
+
+                    <TextView
+                        android:id="@+id/tvDetailSpesialisasi"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="Tempat Layanan" />
+
+                    <TextView
+                        android:id="@+id/tvDetailTempat"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="Alamat" />
+
+                    <TextView
+                        android:id="@+id/tvDetailAlamat"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="Tanggal" />
+
+                    <TextView
+                        android:id="@+id/tvDetailTanggal"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="Jam" />
+
+                    <TextView
+                        android:id="@+id/tvDetailJam"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="Biaya" />
+
+                    <TextView
+                        android:id="@+id/tvDetailBiaya"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="Metode Pembayaran" />
+
+                    <TextView
+                        android:id="@+id/tvDetailMetode"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="Nama Pasien" />
+
+                    <TextView
+                        android:id="@+id/tvDetailNamaPasien"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="No. HP" />
+
+                    <TextView
+                        android:id="@+id/tvDetailNoHp"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                    <TextView
+                        style="@style/BetterSelf.Label"
+                        android:text="Keluhan" />
+
+                    <TextView
+                        android:id="@+id/tvDetailKeluhan"
+                        style="@style/BetterSelf.Value"
+                        android:text="-" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBayarSekarang"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/btn_blue"
+                android:text="Bayar Sekarang (Simulasi)"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                app:cornerRadius="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnWhatsapp"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#25D366"
+                android:text="Hubungi Tempat Layanan via WhatsApp"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_whatsapp_chat"
+                app:iconGravity="textStart"
+                app:iconTint="@color/white" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBatalkan"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:text="Batalkan Booking"
+                android:textAllCaps="false"
+                android:textColor="@color/status_batal"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/status_batal" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

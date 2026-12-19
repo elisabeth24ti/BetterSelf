@@ -42,9 +42,12 @@ class ProfileFragment : Fragment() {
         val sharedPref = requireActivity().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
 
         // ===== Tab Description =====
-        binding.tvDescNama.text = binding.tvName.text
-        binding.tvDescUsername.text = sharedPref.getString("username", "-")
-        binding.tvDescUmur.text = binding.tvAge.text
+        // Nama diambil dari username login (belum ada tabel profil)
+        val username = sharedPref.getString("username", "-") ?: "-"
+        val nama = username.replaceFirstChar { it.uppercase() }
+        binding.tvName.text = nama
+        binding.tvDescNama.text = nama
+        binding.tvDescUsername.text = username
 
         // ===== Tombol logout =====
         binding.btnLogout.setOnClickListener {
@@ -99,6 +102,7 @@ class ProfileFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             semuaJurnal = AppDatabase.getInstance(requireContext()).jurnalDao().getAll()
             if (_binding == null) return@launch
+            binding.tvDescJumlahJurnal.text = "${semuaJurnal.size} jurnal"
             renderStats()
             renderCalendar()
         }

@@ -1,5 +1,6 @@
 package com.example.betterself.jurnal
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -28,9 +29,11 @@ class JurnalFragment : Fragment() {
         _binding = FragmentJurnalBinding.inflate(inflater, container, false)
         db = AppDatabase.getInstance(requireContext())
 
-        jurnalAdapter = JurnalAdapter(emptyList()) { item ->
-            hapusJurnal(item)
-        }
+        jurnalAdapter = JurnalAdapter(
+            emptyList(),
+            onClick = { item -> bukaEditJurnal(item) },
+            onDelete = { item -> hapusJurnal(item) }
+        )
 
         binding.rvJurnal.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -62,7 +65,9 @@ class JurnalFragment : Fragment() {
 
     private fun filterByTab(position: Int) {
         val filtered = when (position) {
-            1 -> semuaJurnal.filter { it.mood == "Fantastic" || it.mood == "Great" }
+            1 -> semuaJurnal.filter { it.mood == "Fantastic" || it.mood == "Great" }   // Positif
+            2 -> semuaJurnal.filter { it.mood == "Okay" }                              // Netral
+            3 -> semuaJurnal.filter { it.mood == "Not Good" || it.mood == "Sad" }      // Perlu Perhatian
             else -> semuaJurnal
         }
         jurnalAdapter.updateData(filtered)
@@ -73,6 +78,17 @@ class JurnalFragment : Fragment() {
             db.jurnalDao().delete(jurnal)
             muatJurnal()
         }
+    }
+
+    private fun bukaEditJurnal(jurnal: JurnalEntity) {
+        val intent = Intent(requireContext(), JurnalFormActivity::class.java).apply {
+            putExtra(JurnalFormActivity.EXTRA_ID, jurnal.id)
+            putExtra(JurnalFormActivity.EXTRA_MOOD, jurnal.mood)
+            putExtra(JurnalFormActivity.EXTRA_TITLE, jurnal.title)
+            putExtra(JurnalFormActivity.EXTRA_CONTENT, jurnal.content)
+            putExtra(JurnalFormActivity.EXTRA_CREATED_AT, jurnal.createdAt)
+        }
+        startActivity(intent)
     }
 
     override fun onDestroyView() {

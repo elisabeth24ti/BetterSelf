@@ -31,10 +31,14 @@ class SplashActivity : AppCompatActivity() {
             return
         }
 
+        // Onboarding hanya muncul sekali. Flag disimpan di "app_pref" agar tidak terhapus saat logout
+        val sudahOnboarding = getSharedPreferences(OnboardingActivity.PREF_APP, MODE_PRIVATE)
+            .getBoolean(OnboardingActivity.KEY_ONBOARDING_SEEN, false)
+
         lifecycleScope.launch {
             delay(2000)
-            val intent = Intent(this@SplashActivity, OnboardingActivity::class.java)
-            startActivity(intent)
+            val tujuan = if (sudahOnboarding) LoginActivity::class.java else OnboardingActivity::class.java
+            startActivity(Intent(this@SplashActivity, tujuan))
             finish()
         }
     }

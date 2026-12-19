@@ -54,7 +54,19 @@
 
         <!-- Discover & booking -->
         <activity
-            android:name=".discover.BookingFormActivity"
+            android:name=".discover.layanan.TempatLayananActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".discover.layanan.PsikologActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".discover.booking.BookingFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".discover.booking.BookingDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
