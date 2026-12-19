@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.luthfi_tib"
+    namespace = "com.example.betterself"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.luthfi_tib"
+        applicationId = "com.example.betterself"
         minSdk = 29
         targetSdk = 37
         versionCode = 1

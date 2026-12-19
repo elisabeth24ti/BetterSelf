@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "luthfi_tib"
+rootProject.name = "BetterSelf"
 include(":app")
  

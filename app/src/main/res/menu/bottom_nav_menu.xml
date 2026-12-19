@@ -6,7 +6,7 @@
         android:title="Beranda" />
 
     <item
-        android:id="@+id/nav_riwayat"
+        android:id="@+id/nav_jurnal"
         android:icon="@drawable/ic_nav_history"
         android:title="Riwayat" />
 
@@ -22,7 +22,7 @@
         android:title="Discover" />
 
     <item
-        android:id="@+id/nav_akun"
+        android:id="@+id/nav_profil"
         android:icon="@drawable/ic_nav_profile"
         android:title="Akun" />
 </menu>
