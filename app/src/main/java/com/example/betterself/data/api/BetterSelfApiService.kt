@@ -22,7 +22,7 @@ import retrofit2.http.Query
 // Filter memakai format PostgREST, contoh: kota_id = "eq.1"
 interface BetterSelfApiService {
 
-    // ==================== PENGGUNA (Login & Daftar) ====================
+    // PENGGUNA (Login & Daftar)
     // Login: cari baris dengan username DAN password yang cocok.
     // Hasil kosong = username/password salah. Kolom password tidak ikut diambil.
     @Headers("Accept-Profile: betterself")
@@ -42,7 +42,7 @@ interface BetterSelfApiService {
         @Body body: PenggunaRequest
     ): Response<Unit>
 
-    // ==================== KOTA ====================
+    // KOTA
     @Headers("Accept-Profile: betterself")
     @GET("kota")
     suspend fun getKota(
@@ -51,7 +51,7 @@ interface BetterSelfApiService {
         @Query("order") order: String = "nama.asc"
     ): List<Kota>
 
-    // ==================== TEMPAT LAYANAN ====================
+    // TEMPAT LAYANAN
     @Headers("Accept-Profile: betterself")
     @GET("tempat_layanan")
     suspend fun getTempatLayanan(
@@ -61,7 +61,7 @@ interface BetterSelfApiService {
         @Query("order") order: String = "nama.asc"
     ): List<TempatLayanan>
 
-    // ==================== PSIKOLOG ====================
+    // PSIKOLOG
     @Headers("Accept-Profile: betterself")
     @GET("psikolog")
     suspend fun getPsikolog(
@@ -71,7 +71,7 @@ interface BetterSelfApiService {
         @Query("order") order: String = "nama.asc"
     ): List<Psikolog>
 
-    // ==================== SLOT JADWAL (view v_slot_status) ====================
+    // SLOT JADWAL (view v_slot_status)
     @Headers("Accept-Profile: betterself")
     @GET("v_slot_status")
     suspend fun getSlotJadwal(
@@ -82,7 +82,7 @@ interface BetterSelfApiService {
         @Query("order") order: String = "jam_mulai.asc"
     ): List<SlotJadwal>
 
-    // ==================== BOOKING ====================
+    // BOOKING
     // Prefer: return=representation -> Supabase mengembalikan baris baru (beserta id)
     // Jika slot sudah dipesan orang lain, Supabase membalas 409 (unique index booking_slot_aktif)
     @Headers("Content-Profile: betterself", "Prefer: return=representation")
@@ -101,7 +101,7 @@ interface BetterSelfApiService {
         @Body body: Map<String, String>
     ): Response<Unit>
 
-    // ==================== RIWAYAT & DETAIL (view v_booking_detail) ====================
+    // RIWAYAT & DETAIL (view v_booking_detail)
     @Headers("Accept-Profile: betterself")
     @GET("v_booking_detail")
     suspend fun getRiwayatBooking(

@@ -12,7 +12,7 @@ import com.example.betterself.databinding.ActivityRegisterBinding
 import com.example.betterself.util.terapkanInsetSistem
 import kotlinx.coroutines.launch
 
-// Daftar akun baru: validasi form (TextInputLayout, P9) lalu POST ke tabel pengguna (Retrofit, P13)
+// Daftar akun baru: validasi form (TextInputLayout) lalu POST ke tabel pengguna (Retrofit)
 class RegisterActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRegisterBinding

@@ -114,7 +114,7 @@ class BookingDetailActivity : AppCompatActivity() {
     private fun konfirmasiBayar() {
         val b = booking ?: return
         MaterialAlertDialogBuilder(this)
-            .setTitle("Bayar Sekarang (Simulasi)")
+            .setTitle("Bayar Sekarang")
             .setMessage("Bayar ${Format.rupiah(b.biaya)} untuk sesi dengan ${b.namaPsikolog}?\n\nIni hanya simulasi, tidak ada uang yang ditarik.")
             .setNegativeButton("Batal", null)
             .setPositiveButton("Bayar") { _, _ ->

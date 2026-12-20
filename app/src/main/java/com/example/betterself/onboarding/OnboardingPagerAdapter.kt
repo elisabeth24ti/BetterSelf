@@ -4,7 +4,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 
-// Adapter ViewPager2 onboarding. Daftar fragment dikirim dari luar (pola P9)
+// Adapter ViewPager2 onboarding. Daftar fragment dikirim dari luar
 class OnboardingPagerAdapter(
     activity: FragmentActivity,
     private val halaman: List<Fragment>

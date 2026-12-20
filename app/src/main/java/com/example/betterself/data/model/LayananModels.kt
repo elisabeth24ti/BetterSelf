@@ -2,7 +2,7 @@ package com.example.betterself.data.model
 
 import com.google.gson.annotations.SerializedName
 
-// ==================== Model data Supabase (schema betterself) ====================
+// Model data Supabase (schema betterself)
 // Nama properti Kotlin memakai camelCase, nama kolom database ditulis di @SerializedName.
 
 // Tabel kota

@@ -84,7 +84,7 @@ class LoginActivity : AppCompatActivity() {
                         .putString("username", pengguna.username)
                         .putString("nama", pengguna.nama)
                         .apply()
-                    // Jurnal lama yang belum punya pemilik (dari sebelum update) jadi milik akun ini
+                    // Jurnal lama yang belum punya pemilik (dari sebelum revisi) jadi milik akun ini
                     AppDatabase.getInstance(this@LoginActivity).jurnalDao()
                         .klaimJurnalTanpaPemilik(pengguna.username)
                     startActivity(Intent(this@LoginActivity, MainActivity::class.java))

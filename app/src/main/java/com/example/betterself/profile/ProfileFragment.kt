@@ -42,7 +42,7 @@ class ProfileFragment : Fragment() {
 
         val sharedPref = requireActivity().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
 
-        // ===== Tab Description =====
+        // Tab Description
         // Nama & username disimpan di SharedPreferences saat login (data dari tabel pengguna)
         val username = sharedPref.getString("username", "-") ?: "-"
         val nama = sharedPref.getString("nama", null) ?: username
@@ -50,7 +50,7 @@ class ProfileFragment : Fragment() {
         binding.tvDescNama.text = nama
         binding.tvDescUsername.text = username
 
-        // ===== Tombol logout =====
+        // Tombol logout
         binding.btnLogout.setOnClickListener {
             AlertDialog.Builder(requireContext())
                 .setTitle("Logout")
@@ -64,7 +64,7 @@ class ProfileFragment : Fragment() {
                 .show()
         }
 
-        // ===== Tab Stats: kalender mood =====
+        // Tab Stats: kalender mood
         calendarAdapter = MoodCalendarAdapter(emptyList())
         binding.rvMoodCalendar.layoutManager = GridLayoutManager(requireContext(), 7)
         binding.rvMoodCalendar.adapter = calendarAdapter
@@ -80,7 +80,7 @@ class ProfileFragment : Fragment() {
             }
         }
 
-        // ===== Pindah tab =====
+        // Pindah tab
         binding.tabLayoutProfile.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 val isStats = tab?.position == 1

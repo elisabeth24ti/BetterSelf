@@ -14,7 +14,7 @@ import com.google.android.material.chip.Chip
 import kotlinx.coroutines.launch
 import com.example.betterself.util.usernameLogin
 
-// Satu form untuk TAMBAH dan EDIT jurnal (pola hasExtra("id") seperti form di modul P13)
+// Satu form untuk TAMBAH dan EDIT jurnal (pola hasExtra("id"))
 class JurnalFormActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityJurnalFormBinding

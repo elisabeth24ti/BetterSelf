@@ -7,7 +7,7 @@ data class Pengguna(
     val nama: String
 )
 
-// Body POST saat daftar akun baru
+// Body post saat daftar akun baru
 data class PenggunaRequest(
     val username: String,
     val password: String,
