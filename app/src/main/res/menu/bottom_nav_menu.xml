@@ -8,7 +8,7 @@
     <item
         android:id="@+id/nav_jurnal"
         android:icon="@drawable/ic_nav_history"
-        android:title="Riwayat" />
+        android:title="Jurnal" />
 
     <!-- Item kosong di tengah agar tombol Plus (+) tidak menutupi teks -->
     <item
@@ -18,8 +18,8 @@
 
     <item
         android:id="@+id/nav_discover"
-        android:icon="@drawable/ic_nav_discover"
-        android:title="Discover" />
+        android:icon="@drawable/ic_psikolog"
+        android:title="Psikolog" />
 
     <item
         android:id="@+id/nav_profil"

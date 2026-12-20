@@ -53,9 +53,6 @@ class HomeFragment : Fragment() {
         view.findViewById<View>(R.id.cardBuatSesi).setOnClickListener {
             pindahTab(R.id.nav_discover)
         }
-        view.findViewById<View>(R.id.cardKonselingTerdekat).setOnClickListener {
-            pindahTab(R.id.nav_discover)
-        }
 
         // Riwayat Jurnal -> tab Riwayat
         view.findViewById<View>(R.id.cardRiwayatJurnal).setOnClickListener {

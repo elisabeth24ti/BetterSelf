@@ -28,7 +28,7 @@ class DiscoverFragment : Fragment() {
 
         binding.viewPagerDiscover.adapter = DiscoverPagerAdapter(this)
 
-        val judulTab = listOf("Cari Layanan", "Booking Saya")
+        val judulTab = listOf("Cari Layanan", "Riwayat Booking")
         TabLayoutMediator(binding.tabLayoutDiscover, binding.viewPagerDiscover) { tab, position ->
             tab.text = judulTab[position]
         }.attach()
